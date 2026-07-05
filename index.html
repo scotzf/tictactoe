@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tictactoe.py</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="crt-overlay"></div>
+
+<div class="terminal">
+  <div class="titlebar">
+    <div class="dots">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+    </div>
+    <div class="titlebar-label">denver@bisu: ~/tictactoe</div>
+  </div>
+
+  <div class="term-body">
+    <p class="line prompt">python3 train.py</p>
+    <p class="line dim">Q-table loaded &middot; <span id="table-size"></span> learned states</p>
+    <p class="line dim">agent trained via self-play + random-opponent mixing</p>
+    <p class="line">&nbsp;</p>
+
+    <div class="board-wrap">
+      <div class="board" id="board">
+        <button class="cell" data-cell="1"></button>
+        <button class="cell" data-cell="2"></button>
+        <button class="cell" data-cell="3"></button>
+        <button class="cell" data-cell="4"></button>
+        <button class="cell" data-cell="5"></button>
+        <button class="cell" data-cell="6"></button>
+        <button class="cell" data-cell="7"></button>
+        <button class="cell" data-cell="8"></button>
+        <button class="cell" data-cell="9"></button>
+      </div>
+
+      <div class="side-panel">
+        <div class="status-block">
+          <span class="status-label">status</span>
+          <span class="status-value" id="status">your move (X)</span>
+        </div>
+
+        <div class="mark-select">
+          <span class="status-label">play as</span>
+          <div class="toggle-group" id="mark-toggle">
+            <button class="toggle-btn active" data-mark="X">X</button>
+            <button class="toggle-btn" data-mark="O">O</button>
+          </div>
+        </div>
+
+        <button class="reset-btn" id="reset-btn">$ reset --new-game</button>
+      </div>
+    </div>
+
+    <p class="line">&nbsp;</p>
+    <p class="line dim">&mdash; move log &mdash;</p>
+    <div class="log" id="log"></div>
+    <p class="line prompt cursor-line"><span class="prompt-sym">&gt;</span><span class="blink">_</span></p>
+  </div>
+</div>
+
+<script src="q_data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
